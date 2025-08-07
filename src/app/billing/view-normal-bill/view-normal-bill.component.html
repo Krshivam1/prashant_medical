@@ -1,0 +1,149 @@
+<div class="main-content">
+  <div class="page-content">
+    <div class="container-fluid">
+
+      <!-- Page Title -->
+      <div class="row">
+        <div class="col-12">
+          <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-sm-0">Dashboard</h4>
+            <div class="page-title-right">
+              <ol class="breadcrumb m-0">
+                <li class="breadcrumb-item"><a href="javascript:void(0);">Dashboards</a></li>
+                <li class="breadcrumb-item active">View Normal Bill</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card">
+
+            <!-- Card Header -->
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h4 class="card-title mb-0">View Normal Bill</h4>
+              <input
+                type="text"
+                [(ngModel)]="searchTerm"
+                (input)="searchbills()"
+                class="form-control w-50"
+                placeholder="Search by name or mobile"
+              />
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body">
+              <div class="live-preview">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Bill No.</th>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Total</th>
+                        <th>Added On</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let bill of paginatedData">
+                        <td class="fw-medium">{{ bill.bill_no }}</td>
+                        <td>{{ bill.name }}</td>
+                        <td>{{ bill.mobile }}</td>
+                        <td>₹{{ bill.bill_amount }}</td>
+                        <td>{{ bill.createdAt | date: 'dd MMM, y hh:mm a' }}</td>
+                        <td>
+                          <button class="btn btn-sm btn-success" (click)="getBillId(bill.id)">View Details</button>
+                        </td>
+                      </tr>
+                      <tr *ngIf="paginatedData.length === 0">
+                        <td colspan="6" class="text-center">No bills found.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <div>
+                    Showing
+                    <strong>{{ (currentPage - 1) * itemsPerPage + 1 }}</strong>
+                    to
+                    <strong>{{ Math.min(currentPage * itemsPerPage, totalItems) }}</strong>
+                    of
+                    <strong>{{ totalItems }}</strong>
+                    entries
+                  </div>
+                  <div class="pagination-wrap hstack gap-2">
+                    <button
+                      class="btn btn-sm btn-outline-primary"
+                      [disabled]="currentPage === 1"
+                      (click)="previousPage()"
+                    >
+                      Previous
+                    </button>
+                    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+                    <button
+                      class="btn btn-sm btn-outline-primary"
+                      [disabled]="currentPage === totalPages"
+                      (click)="nextPage()"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- end card-body -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Bill Details -->
+<div class="modal fade" id="billDetailsModal" tabindex="-1" aria-labelledby="billDetailsLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="billDetailsLabel">Bill Details - {{ selectedBill?.bill_no }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <p><strong>Name:</strong> {{ selectedBill?.name }}</p>
+        <p><strong>Mobile:</strong> {{ selectedBill?.mobile }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ selectedBill?.bill_amount }}</p>
+        <p><strong>Added On:</strong> {{ selectedBill?.createdAt | date: 'dd MMM, y hh:mm a' }}</p>
+
+        <div class="table-responsive mt-3">
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr>
+                <th>Product Name</th>
+                <th>MRP</th>
+                <th>Qty</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let product of selectedProducts">
+                <td>{{ product.name }}</td>
+                <td>₹{{ product.mrp }}</td>
+                <td>{{ product.qty }}</td>
+                <td>₹{{ product.total }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

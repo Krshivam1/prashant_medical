@@ -1,0 +1,9 @@
+<div class=" dashboard-container">
+  <app-side-nav [menuVisible]="isMenuVisible"></app-side-nav>
+  <div class="content-container" [ngClass]="{'menu-collapsed': !isMenuVisible}">
+    <app-header (toggleMenu)="toggleMenu($event)"></app-header>
+    <router-outlet></router-outlet>
+
+    <!-- <app-footer></app-footer> -->
+  </div>
+</div>

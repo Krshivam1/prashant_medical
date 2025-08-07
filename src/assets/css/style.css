@@ -1,0 +1,17 @@
+.view{
+    padding:8px 20px !important;
+}
+#back-to-top {
+    position: fixed;
+    bottom: 120px !important;
+    right: 28px;
+    -webkit-transition: all .5s ease;
+    transition: all .5s ease;
+    display: none;
+    z-index: 1000;
+}
+/* .auth-one-bg .bg-overlay {
+    background-image: linear-gradient(to right, #e4e2e2d8, #e15050d8);
+    opacity: .9;
+} */
+

@@ -1,0 +1,89 @@
+<div class="main-content">
+  <div class="page-content">
+    <div class="container-fluid">
+      <!-- Start page title -->
+      <div class="row">
+        <div class="col-12">
+          <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-sm-0">Dashboard</h4>
+            <div class="page-title-right">
+              <ol class="breadcrumb m-0">
+                <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboards</a></li>
+                <li class="breadcrumb-item active">View Medicine Details</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div> 
+      <!-- End page title -->
+
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-header align-items-center d-flex justify-content-between">
+              <h4 class="card-title mb-0 flex-grow-1">Medicine List</h4>
+              <div class="gridjs-search">
+                <input type="search" placeholder="Type a keyword..." aria-label="Type a keyword..."
+                  class="gridjs-input gridjs-search-input" [(ngModel)]="searchTerm" (input)="searchMedicines()" />
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="table-responsive table-card">
+                <table class="table table-hover mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th scope="col">Name</th>
+                      <th scope="col">MRP</th>
+                      <th scope="col">Manufacturer</th>
+                      <th scope="col">Type</th>
+                      <th scope="col">Pack Size</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of paginatedData">
+                      <td>{{ item.name }}</td>
+                      <td>{{ item.MRP | currency:'INR' }}</td>
+                      <td>{{ item.manufacturer_name }}</td>
+                      <td>{{ item.type }}</td>
+                      <td>{{ item.pack_size_label }}</td>
+                      <td [ngClass]="item.status === 'Y' ? 'text-success' : 'text-danger'">
+                        <i [ngClass]="item.status === 'Y' ? 'ri-checkbox-circle-line' : 'ri-close-circle-line'"
+                          class="fs-17 align-middle"></i>
+                        {{ item.status === 'Y' ? 'Enabled' : 'Disabled' }}
+                      </td>
+                      <td>
+                        <button type="button" class="btn btn-success btn-sm" (click)="editItem(item.id)">
+                          <i class="ri-pencil-fill align-bottom"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="gridjs-pagination p-3 d-flex align-items-center justify-content-between">
+                  <div role="status" aria-live="polite" class="gridjs-summary">
+                    Showing <b>{{ (currentPage - 1) * itemsPerPage + 1 }}</b> to
+                    <b>{{ Math.min(currentPage * itemsPerPage, totalItems) }}</b> of
+                    <b>{{ totalItems }}</b> results
+                  </div>
+                  <div class="gridjs-pages">
+                    <button role="button" (click)="previousPage()" [disabled]="currentPage === 1" class="py-1 px-2">
+                      Previous
+                    </button>
+                    <button role="button" (click)="nextPage()" [disabled]="currentPage === totalPages"
+                      class="py-1 px-2">
+                      Next
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

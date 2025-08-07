@@ -1,0 +1,38 @@
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+}
+
+.content-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.toggel {
+  margin-left: 20px;
+}
+.custom-autocomplete {
+  height: 40px; /* Reduced height */
+  background-color: transparent; /* Remove background */
+  margin-bottom: 16px; /* Add some margin for spacing */
+}
+
+.custom-autocomplete .mat-form-field-flex {
+  height: 100%; /* Ensure full height usage */
+}
+
+.custom-autocomplete .mat-input-element {
+  padding: 8px 12px; /* Adjust padding */
+  font-size: 14px; /* Adjust font size if needed */
+}
+
+.mat-option {
+  padding: 4px 8px; /* Reduce padding for options */
+}
+
+.mat-autocomplete-panel {
+  background-color: white; /* Default background for options */
+  border-radius: 4px; /* Rounded corners */
+  box-shadow: none; /* Remove shadow */
+}

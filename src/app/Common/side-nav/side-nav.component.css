@@ -1,0 +1,23 @@
+.logo-light {
+  display: inline-block;
+}
+
+
+.logo {
+  line-height: 70px;
+}
+
+a,
+button {
+  outline: 0 !important;
+  position: relative;
+}
+
+a {
+  text-decoration: none !important;
+}
+
+a {
+  color: blue;
+  text-decoration: underline;
+}

@@ -1,0 +1,166 @@
+<div class="main-content">
+  <div class="page-content">
+    <div class="container-fluid">
+      <div class="row mb-4">
+        <div class="col-12">
+          <h4 class="page-title">Add GST Bill</h4>
+        </div>
+      </div>
+
+      <!-- 🔍 Search Customer (DL No. Autocomplete Only) -->
+      <div class="card mb-3">
+        <div class="card-header">
+          <h4 class="card-title mb-0">Search Customer</h4>
+        </div>
+        <div class="card-body">
+          <form class="row g-3">
+            <div class="col-md-6">
+              <label for="dlSearch" class="form-label">DL No. (Search)</label>
+              <input type="text" id="dlSearch" class="form-control"
+                     [(ngModel)]="search" name="dl_no"
+                     (input)="fetchDlSuggestions()"
+                     [matAutocomplete]="autoDL"
+                     placeholder="Type DL number to search..." />
+              <mat-autocomplete #autoDL="matAutocomplete">
+                <mat-option *ngFor="let dl of dlSuggestions" [value]="dl.dl_no"
+                            (onSelectionChange)="selectDl(dl)">
+                  {{ dl.DL_no }} — {{ dl.name }}
+                </mat-option>
+              </mat-autocomplete>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 👤 Customer Details Form -->
+      <div class="card mb-3">
+        <div class="card-header">
+          <h4 class="card-title mb-0">Customer Details (GST)</h4>
+        </div>
+        <div class="card-body">
+          <form class="row g-3">
+            <div class="col-md-4">
+              <label for="dlForm" class="form-label">DL No.</label>
+              <input type="text" id="dlForm" class="form-control"
+                     [(ngModel)]="dl_no" name="form_dl_no"
+                     placeholder="Customer DL No." />
+            </div>
+            <div class="col-md-4">
+              <label for="fullnameInput" class="form-label">Name</label>
+              <input type="text" id="fullnameInput" class="form-control"
+                     [(ngModel)]="name" name="name" placeholder="Enter customer name" />
+            </div>
+            <div class="col-md-4">
+              <label for="mobileInput" class="form-label">Mobile</label>
+              <input type="text" id="mobileInput" class="form-control"
+                     [(ngModel)]="mobile" name="mobile" placeholder="+91" />
+            </div>
+            <div class="col-12">
+              <label for="addressInput" class="form-label">Address</label>
+              <textarea id="addressInput" class="form-control"
+                        [(ngModel)]="address" name="address" rows="2"
+                        placeholder="Street, City, Pincode"></textarea>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 💊 Add Product Section -->
+      <div class="card mb-3">
+        <div class="card-header"><h4 class="card-title mb-0">Add Product</h4></div>
+        <div class="card-body">
+          <form class="row g-3">
+            <div class="col-md-4">
+              <label for="medicineInput" class="form-label">Medicine</label>
+              <input type="text" id="medicineInput" class="form-control"
+                     name="medicine" [(ngModel)]="medicine"
+                     (input)="fetchMedicineSuggestions()"
+                     [matAutocomplete]="autoMed"
+                     placeholder="Medicine name" />
+              <mat-autocomplete #autoMed="matAutocomplete">
+                <mat-option *ngFor="let med of medicineSuggestions" [value]="med.name"
+                            (onSelectionChange)="selectMedicine(med)">
+                  {{ med.name }}
+                </mat-option>
+              </mat-autocomplete>
+            </div>
+            <div class="col-md-2">
+              <label for="mrpInput" class="form-label">MRP</label>
+              <input type="number" id="mrpInput" class="form-control"
+                     [(ngModel)]="mrp" name="mrp" placeholder="MRP" />
+            </div>
+            <div class="col-md-2">
+              <label for="qtyInput" class="form-label">QTY</label>
+              <input type="number" id="qtyInput" class="form-control"
+                     [(ngModel)]="qty" name="qty" placeholder="Qty" />
+            </div>
+            <div class="col-md-2">
+              <label for="discountInput" class="form-label">Discount (%)</label>
+              <input type="number" id="discountInput" class="form-control"
+                     [(ngModel)]="discount" name="discount" placeholder="Discount" />
+            </div>
+            <div class="col-md-1">
+              <label for="gstInput" class="form-label">GST (%)</label>
+              <input type="number" id="gstInput" class="form-control"
+                     [(ngModel)]="gst" name="gst" readonly />
+            </div>
+            <div class="col-md-1">
+              <label for="hsnInput" class="form-label">HSN</label>
+              <input type="text" id="hsnInput" class="form-control"
+                     [(ngModel)]="hsn" name="hsn" readonly />
+            </div>
+            <div class="col-12 d-flex justify-content-end">
+              <button type="button" class="btn btn-success"
+                      (click)="addProduct()">Add Product</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 🧾 Products Table -->
+      <div class="card mb-3">
+        <div class="card-body">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Medicine</th>
+                <th>QTY</th>
+                <th>MRP</th>
+                <th>Discount</th>
+                <th>GST</th>
+                <th>GST Amt</th>
+                <th>Total</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let prod of products; let i = index">
+                <td>{{ prod.medicine }}</td>
+                <td>{{ prod.qty }}</td>
+                <td>₹{{ prod.mrp }}</td>
+                <td>{{ prod.discount }}%</td>
+                <td>{{ prod.gst }}%</td>
+                <td>₹{{ prod.gst_amount }}</td>
+                <td>₹{{ prod.total }}</td>
+                <td>
+                  <button class="btn btn-danger btn-sm" (click)="deleteProduct(i)">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot class="table-light">
+              <tr>
+                <td colspan="6"><strong>Grand Total</strong></td>
+                <td colspan="2"><strong>₹{{ grandTotal.toFixed(2) }}</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- ✅ Final Submit -->
+      <div class="col-12 d-flex justify-content-end">
+        <button class="btn btn-success" (click)="addBill()">Add GST Bill</button>
+      </div>
+    </div>
+  </div>
+</div>

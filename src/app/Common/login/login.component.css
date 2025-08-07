@@ -1,0 +1,90 @@
+.login-wrapper {
+  position: relative;
+}
+.login-wrapper::after {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 0;
+  height: 150px;
+  width: 150px;
+  background: #e6e6ea;
+  border-radius: 0 0 100% 0;
+  z-index: -1;
+}
+.login-wrapper::before {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  right: 0;
+  height: 150px;
+  width: 150px;
+  background: #e6e6ea;
+  border-radius: 100% 0 0 0;
+  z-index: -1;
+}
+.card_inner{
+  padding: 0 6rem;
+}
+.card {
+  margin-bottom: 1.5rem;
+  -webkit-box-shadow: initial !important;
+  box-shadow: initial !important;
+}
+@media only screen and (max-width: 998px){
+  .card_inner{
+    padding: 0 1.2rem;
+  }
+  
+} 
+@media only screen and (max-width: 778px) {
+  .login-wrapper::after {
+    height: 200px;
+    width: 200px;
+  }
+  .login-wrapper::before {
+    height: 200px;
+    width: 200px;
+  }
+  
+}
+@media only screen and (max-width: 489px) {
+  .login-wrapper::after {
+    height: 90px;
+    width: 90px;
+  }
+  .login-wrapper::before {
+    height: 90px;
+    width: 90px;
+  }
+}
+
+
+
+/* ================ */
+.r-side {
+  height: 100vh;
+  width: 100%;
+}
+.r-side img{
+  height: 100%;
+  width: 100%;
+}
+.login_2_wrapper{
+  min-height: 100vh ;
+}
+.l-side{
+  height: 100%;
+  width: 100% !important;
+  border-radius:initial !important;
+}
+.invalid-feedback{
+  color: red;
+}
+
+@media only screen and (max-width: 778px){
+  .r-side {
+    height: 50vh;
+    width: 100%;
+  }
+}
